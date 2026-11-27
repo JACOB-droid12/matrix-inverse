@@ -1,0 +1,21 @@
+.inverse-milestones{margin:16px 0 24px;padding:16px 0;border-block:1px solid var(--line)}
+.inverse-milestones ol{display:flex;gap:12px 24px;flex-wrap:wrap;list-style-position:inside;margin:0;padding:0;color:var(--muted)}
+.inverse-milestones li[aria-current=step]{color:var(--ink);font-weight:650}
+.inverse-milestones p,.inverse-setup p,.operation-teaching p,.identity-checklist p,.inverse-verification p,.inverse-mistakes p{max-width:70ch;line-height:1.65}
+.inverse-setup{margin:16px 0 24px}.inverse-setup details,.inverse-verification,.inverse-mistakes{padding:16px 0;border-bottom:1px solid var(--line)}
+.inverse-setup summary,.identity-checklist summary,.inverse-verification summary,.inverse-mistakes summary{cursor:pointer;font-weight:600}
+.inverse-setup select,.inverse-verification select,.inverse-mistakes select{display:block;max-width:100%;padding:10px;margin:8px 0;background:var(--surface);color:var(--ink);border:1px solid var(--control-line);border-radius:var(--radius-control)}
+.inverse-setup label,.inverse-verification label,.inverse-mistakes>label{display:block;margin-top:16px}
+.identity-construction{overflow:auto;max-height:280px}.identity-construction td{padding:6px 12px}
+.example-preview{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.example-note{color:var(--muted);font-size:.875rem}
+.operation-teaching{padding:12px 0}.operation-teaching p{margin:4px 0}.operation-teaching p+p{color:var(--muted)}
+.identity-checklist{margin:16px 0}.identity-checklist li{margin:6px 0}
+.proof-cell{min-width:44px;min-height:44px;background:transparent;border:1px solid transparent;border-radius:var(--radius-control)}
+.proof-cell[aria-pressed=true]{border-color:var(--brick);background:var(--surface)}.proof-cell:hover{background:var(--surface)}
+.proof-expansion{margin-top:24px}.proof-expansion li{margin:10px 0}.proof-expansion span{display:inline-block}
+.inverse-mistakes fieldset{border:0;padding:0;margin:16px 0}.inverse-mistakes fieldset label{display:flex;align-items:center;gap:10px;padding:8px 0}.inverse-mistakes input{accent-color:var(--brick)}
+.inverse-extraction{border-bottom:1px solid var(--line);padding:12px 0 20px}
+.operation-overlay{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;max-width:100%;color:var(--muted)}
+.operation-overlay>span{display:inline-flex;gap:4px;align-items:center;padding:4px 6px;background:var(--surface);border-radius:var(--radius-control)}
+.matrix-notation{margin:8px 0;color:var(--muted);font-size:.9rem}
+

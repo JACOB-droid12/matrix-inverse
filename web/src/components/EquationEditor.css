@@ -1,0 +1,53 @@
+.equation-editor { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr); align-items: start; gap: clamp(1rem, 2.2vw, 2rem); min-width: 0; }
+.equation-editor-entry,.equation-editor-preview { min-width: 0; }
+.equation-editor-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.equation-editor-heading h2,.equation-editor-heading h3 { margin: 0; color: var(--ink); font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.equation-editor-heading h3 { font-size: 1rem; }
+.equation-editor-heading > span,.equation-editor-count { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.equation-editor-source-label { display: block; margin: .9rem 0 .4rem; color: var(--ink); font-size: .9rem; font-weight: 500; }
+.equation-editor-source { --source-line-height:1.55rem; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); min-width: 0; height: clamp(11rem, 30vh, 18rem); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); }
+.equation-editor-gutter { overflow: hidden; padding: .7rem 0; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 80%, var(--paper)); color: var(--muted); text-align: right; font: .94rem/var(--source-line-height) ui-monospace, Consolas, monospace; user-select: none; }
+.equation-editor-gutter > div { display: flex; flex-direction: column; }
+.equation-editor-gutter span { height: var(--source-line-height); padding-inline: 0 .55rem; }
+.equation-editor-source textarea { width: 100%; min-width: 0; height: 100%; resize: vertical; padding: .7rem .8rem; border: 0; outline: 0; background: transparent; color: var(--ink); font: .98rem/var(--source-line-height) ui-monospace, Consolas, monospace; tab-size: 2; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.equation-editor-source:focus-within { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
+.equation-editor-source textarea:focus-visible { outline: 0; }
+.equation-editor-source textarea::selection { color: var(--ink); background: var(--focus-wash); }
+.equation-editor-source:has(textarea[aria-invalid='true']) { border-color: var(--danger); }
+.equation-editor-guide,.equation-editor-help { max-width: 68ch; margin: .45rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.equation-editor-guide code,.equation-syntax-help code { color: var(--ink); font-size: .92em; }
+.equation-editor-label-mapping { margin: .45rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.equation-editor-label-pair { display: inline-flex; align-items: baseline; gap: .2rem; margin-right: .55rem; white-space: nowrap; }
+.equation-editor-error { margin: .65rem 0 0; color: var(--danger); font-size: .9rem; line-height: 1.45; }
+.equation-editor-error,.equation-editor-variable-note,.equation-editor-variable-review { overflow-wrap:anywhere; }
+.equation-variable-order { margin-top: 1.1rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.equation-variable-order>summary{width:fit-content;min-height:40px;padding:.35rem 0;cursor:pointer;color:var(--ink);font-size:.9rem;font-weight:500}
+.equation-variable-order[open]>.equation-editor-heading{margin-top:.5rem}
+.equation-variable-order>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.equation-current-columns{margin:0 0 .6rem;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
+.equation-current-columns strong{color:var(--ink);font-weight:500}
+.equation-variable-order label { color: var(--ink); font-size: .92rem; font-weight: 550; }
+.equation-editor-link { padding: .1rem 0; border: 0; background: none; color: var(--brick); font-size: .83rem; text-decoration: underline; text-underline-offset: .18em; }
+.equation-editor-link:hover:not(:disabled) { color: var(--brick-dark); }
+.equation-variable-controls { display: flex; gap: .5rem; margin-top: .4rem; }
+.equation-variable-controls input { width: min(100%, 22rem); min-width: 0; min-height: 42px; padding: .45rem .65rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: .95rem; }
+.equation-variable-controls .button { flex: 0 0 auto; min-height: 42px; padding: .45rem .75rem; font-size: .86rem; }
+.equation-editor-variable-note { margin: .4rem 0 0; color: var(--danger); font-size: .85rem; }
+.equation-editor-variable-review { margin: .5rem 0 0; color: var(--ink); font-size: .88rem; line-height: 1.5; }
+.equation-editor-shortcut { margin: .3rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.equation-variable-order .equation-editor-heading { flex-wrap: wrap; }
+.equation-editor-link { min-height: 32px; text-align: left; }
+.equation-editor-link:focus-visible,.equation-variable-controls input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.equation-variable-controls input { caret-color: var(--brick); }
+.equation-variable-controls input::selection { color: var(--ink); background: var(--focus-wash); }
+@media (max-width: 480px) { .equation-variable-controls { flex-wrap: wrap; } .equation-variable-controls input { flex: 1 1 100%; width: 100%; } }
+.equation-syntax-help { margin-top: .85rem; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.equation-syntax-help summary { width: fit-content; min-height: 32px; padding: .25rem 0; color: var(--ink); text-underline-offset: .2em; }
+.equation-syntax-help p { max-width: 70ch; margin: .35rem 0 0; }
+.equation-editor-preview { padding: .25rem 0 0; }
+.equation-editor-preview > .system-preview { margin-top: .6rem; }
+.equation-editor-preview .system-preview-scroll { max-height: 20rem; }
+.equation-editor-solve { width: 100%; margin-top: .8rem; }
+@media (max-width: 850px) { .equation-editor { grid-template-columns: minmax(0, 1fr); } .equation-editor-preview { order: 1; } .equation-editor-entry { order: 0; } }
+@media (prefers-reduced-motion: reduce) { .equation-editor *, .equation-editor *::before, .equation-editor *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+:root[data-reduced-motion='true'] .equation-editor *, :root[data-reduced-motion='true'] .equation-editor *::before, :root[data-reduced-motion='true'] .equation-editor *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

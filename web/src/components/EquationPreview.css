@@ -1,0 +1,2 @@
+.problem-editor .equation-preview { min-width: 0; color: var(--muted); font-size: .9rem; }
+.problem-editor .equation-preview-title { margin: 0 0 .4rem; color: var(--muted); font-size: .82rem; font-weight: 500; }

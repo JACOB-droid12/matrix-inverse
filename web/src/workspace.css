@@ -1,0 +1,57 @@
+/* Task path: navigation, mathematics, immediate action, supporting study. */
+.app-shell{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;max-width:1416px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)}
+.app-nav{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.wordmark{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:1rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.brand-mark{font-size:1.4rem;font-weight:400;color:var(--brick);letter-spacing:-.12em;padding-right:4px}
+.app-nav nav{display:flex;align-items:center;gap:24px}
+.nav-action,.theme-switch{border:0;background:transparent;min-height:44px;padding:8px 4px;font-size:.9375rem;color:var(--muted)}
+.nav-action:hover{color:var(--brick)}
+.theme-switch{border:1px solid var(--control-line);border-radius:var(--radius-control);padding:8px 14px;color:var(--ink)}
+.app-nav .workspace-preferences{position:relative;margin:0}
+.app-nav .workspace-preferences>summary{display:list-item;min-height:44px;padding:12px 4px;font-size:.9375rem}
+.app-nav .workspace-preferences-body{position:absolute;z-index:25;right:0;top:calc(100% + 8px);width:min(680px,calc(100vw - 48px));max-height:calc(100vh - 112px);overflow:auto;padding:12px 16px;gap:8px 24px}
+.view-action-row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-width:0;border-top:1px solid var(--line);padding-top:8px}
+.view-action-row .presentation-tools-heading h2{display:none}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 0;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.stage-rail{min-width:0;max-width:440px}.stage-rail ol{display:flex;flex-wrap:wrap;gap:16px;padding:0;margin:0;list-style:none}.stage-rail li{min-width:0}
+.stage-rail button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;border:0;border-bottom:2px solid transparent;background:transparent;text-align:left}
+.stage-index{color:var(--muted);font-size:.8rem}.stage-copy strong{font-size:.9rem;font-weight:500}.stage-copy small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.is-current button{border-bottom-color:var(--brick)}.is-current .stage-copy strong,.is-current .stage-index{color:var(--brick)}.is-complete .stage-index{color:var(--success)}
+.learning-modes{display:flex;gap:4px}.learning-modes button{min-height:44px;padding:8px 14px;border:1px solid transparent;border-radius:var(--radius-control);background:transparent}.learning-modes strong{font-size:.9rem;font-weight:500;color:var(--muted)}
+.learning-modes button[aria-selected='true']{border-color:var(--line);background:var(--surface)}.learning-modes button[aria-selected='true'] strong{color:var(--brick)}.learning-modes button:not(:disabled):hover{background:var(--surface)}
+.study-workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.9fr);gap:32px;align-items:start}.study-workspace.is-math-only,.is-focus-workspace .study-workspace{grid-template-columns:minmax(0,1fr)}.is-focus-workspace .workspace-library{display:none}
+.trace-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.trace-heading h2{margin:0;font-size:1.5rem;font-weight:500;letter-spacing:-.025em}
+.matrix-workspace{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);padding:24px;min-width:0}.trace-meta{font-size:.9rem;margin-bottom:16px;color:var(--muted)}
+.matrix-blocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.matrix-blocks>.matrix-figure:nth-child(2){border-left:1px solid var(--line);padding-left:24px}.matrix-workspace .matrix-scroll{max-height:min(50vh,560px)}
+.solution-action{margin-top:16px}
+.input-support{display:flex;align-items:flex-start;gap:24px;margin-top:16px;min-width:0}.input-support>details{min-width:0}.input-support>details[open]{flex:1}
+.method-guide>summary,.problem-edit-history>summary{min-height:44px;padding:10px 0;font-size:.9rem;color:var(--muted)}.method-guide-body{padding:12px 0;max-width:70ch}.method-guide-body p{color:var(--muted);line-height:1.55}.method-equations{display:flex;flex-wrap:wrap;gap:16px 32px;font-size:1.3rem}
+.problem-history-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}.problem-history-actions span{color:var(--muted);font-size:.875rem;max-width:60ch}
+.checkpoint,.notice,.recovery-banner{border:1px solid var(--line);padding:12px 16px;border-radius:var(--radius-control);background:var(--surface);font-size:.9375rem;line-height:1.5;overflow-wrap:anywhere}.recovery-banner{display:flex;align-items:center;gap:16px;margin-top:12px}.recovery-banner span{flex:1}.recovery-banner button{min-height:44px;border:0;background:transparent;color:var(--brick)}
+.replacement-recovery{display:flex;align-items:center;gap:12px;margin:8px 0;color:var(--muted);font-size:.875rem}.progress-note,.display-note{font-size:.9rem;color:var(--muted);line-height:1.5}.display-note{margin:0 0 16px}
+.active-lesson{padding:12px 0;margin-bottom:16px;border-block:1px solid var(--line)}.active-lesson h2{font-size:1.2rem;margin:0 0 8px}.active-lesson p{max-width:70ch;line-height:1.6}.active-lesson summary{min-height:44px;padding:10px 0}
+.row-working-disclosure,.operation-history-disclosure,.classification-lesson{margin:16px 0;border-top:1px solid var(--line)}.row-working-disclosure>summary,.operation-history-disclosure>summary,.classification-lesson>summary{padding:12px 0;font-weight:500;line-height:1.4}.teaching-status{margin:8px 0 12px;color:var(--brick);font-size:.875rem;line-height:1.5}
+.workspace-actions-host:empty{display:none}.workspace-actions-host>.export-actions{margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
+.workspace-library{margin-top:32px}.workspace-library>details{border-top:1px solid var(--line)}.study-destination>summary{display:flex;align-items:baseline;gap:16px;padding:14px 0;font-weight:500;line-height:1.4}.study-destination>summary::before{content:'';display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:3px;align-self:center}.study-destination[open]>summary::before{transform:rotate(45deg)}.study-destination>summary>span{font-size:.875rem;font-weight:400;color:var(--muted)}
+.study-destination-body{padding:0 16px 12px}.study-destination-body>details{border-top:1px solid var(--line);margin:0}.study-destination-body>details>summary{padding:12px 0;min-height:44px;font-weight:500}
+.math-glossary dl{display:grid;grid-template-columns:160px minmax(0,65ch);gap:12px 24px}.math-glossary dt{font-weight:500}.math-glossary dd{margin:0;color:var(--muted);line-height:1.6}.classification-substitution{margin:14px 0}.classification-substitution summary{padding:10px 0}.classification-substitution li{margin:12px 0;overflow-wrap:anywhere}
+.app-footer{margin-top:32px;padding:16px 0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}.skip-link{position:fixed;top:-80px;left:16px;background:var(--surface);padding:12px;z-index:40;color:var(--ink)}.skip-link:focus{top:12px}#workspace:focus{outline:none}
+.app-shell .matrix-table td{font-size:calc(1rem * var(--math-zoom,1))}.app-shell .matrix-trace-figure.is-small-system .matrix-table td{font-size:calc(1.35rem * var(--math-zoom,1))}.app-shell .solution-feature .matrix-table td{font-size:calc(2rem * var(--math-zoom,1))}.app-shell .family-equations{font-size:calc(1.35rem * var(--math-zoom,1))}.app-shell .row-working code,.app-shell .equation-preview code,.app-shell .classification-substitution code{font-size:calc(1rem * var(--math-zoom,1))}
+.learner-workspace[hidden],[hidden]#watch-guidance{display:none!important}.app-shell[data-reduced-motion='true'] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media(max-width:1000px){.study-workspace{grid-template-columns:minmax(0,1fr);gap:24px}.workspace-toolbar{gap:12px}.stage-rail ol{gap:8px}}
+@media(max-width:700px){.workspace-toolbar{flex-wrap:wrap}.app-nav nav{gap:12px}.input-support{flex-wrap:wrap}.study-destination>summary{flex-wrap:wrap;gap:8px}.matrix-workspace{padding:16px}.recovery-banner{flex-wrap:wrap}.recovery-banner span{flex-basis:100%}.math-glossary dl{grid-template-columns:1fr}.matrix-blocks{gap:12px}.matrix-blocks>.matrix-figure:nth-child(2){padding-left:12px}}
+.action-notice{margin:8px 0 0;max-width:50ch;color:var(--muted);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.trace-working-details{margin-top:16px;border-top:1px solid var(--line)}.trace-working-details>summary{padding:12px 0;min-height:44px;font-weight:500}
+.trace-working-details .row-working-disclosure,.trace-working-details .operation-history-disclosure{margin:0}
+.workspace-library{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:24px;border-top:1px solid var(--line)}
+.workspace-library>details{flex:0 1 auto;min-width:0;max-width:100%;border:0}.workspace-library>details[open]{flex-basis:100%}
+@media(max-width:560px){
+  .app-nav{position:relative;flex-wrap:wrap;gap:0;padding-top:12px}
+  .app-nav nav{flex:1 0 100%;flex-wrap:wrap;justify-content:space-between;gap:12px;min-width:0}
+  .app-nav .workspace-preferences{position:static}
+  .app-nav .workspace-preferences-body{max-height:min(70dvh,calc(100dvh - 144px))}
+  .wordmark{min-height:44px}
+  .input-support>details[open]{flex-basis:100%}
+  .matrix-blocks{grid-template-columns:minmax(0,1fr);gap:24px}
+  .matrix-blocks>.matrix-figure:nth-child(2){border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
+}

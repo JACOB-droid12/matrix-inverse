@@ -1,0 +1,20 @@
+.input-connected-workspace{min-width:0}.input-mode-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}.input-mode-tabs button{background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 20px;min-height:44px;color:var(--muted)}.input-mode-tabs button[aria-selected=true]{color:var(--brick);border-bottom-color:var(--brick)}.input-validation{font-size:.875rem;color:var(--muted)}.input-copy-actions{display:flex;gap:12px}
+.input-example-disclosure,.input-tools-disclosure{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.input-example-disclosure{margin-top:1.5rem}
+.input-example-disclosure>summary,.input-tools-disclosure>summary{width:fit-content;min-height:44px;padding:.75rem 0;cursor:pointer;color:var(--ink);font-weight:500}
+.input-example-content{display:grid;gap:1rem;padding:.25rem 0 1.25rem}
+.input-example-content .examples-row{gap:.5rem 1rem;margin:0}
+.input-example-content .text-button{min-height:40px;padding:.4rem .65rem;border:1px solid var(--line-strong);border-radius:8px;text-decoration:none}
+.input-example-content .text-button:hover:not(:disabled){background:var(--surface)}
+.input-tools-disclosure .input-copy-actions{padding:.25rem 0 .75rem}
+.input-tools-disclosure textarea{display:block;width:100%;min-height:8rem;padding:.75rem;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);caret-color:var(--brick)}
+.input-example-disclosure summary:focus-visible,.input-tools-disclosure summary:focus-visible,.examples-row button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.input-utility-row{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:24px;margin-top:16px;border-top:1px solid var(--line)}
+.input-utility-row>details{flex:0 1 auto;border:0;margin:0}.input-utility-row>details[open]{flex-basis:100%}
+.input-tools-body{padding:12px 0 16px;min-width:0}.input-tools-body .input-copy-actions{margin-top:12px}
+.input-tools-body .editor-format-guide{margin-top:12px}
+.input-error-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}
+.input-mode-tabs button[aria-disabled='true']:not(:disabled){cursor:default;color:var(--muted)}
+.input-orientation{max-width:72ch;margin:0 0 20px;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.input-utility-row>.method-guide>summary{width:fit-content;min-height:44px;padding:.75rem 0;color:var(--ink);font-size:.9rem;font-weight:500;cursor:pointer}
+.input-utility-row>.method-guide>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}

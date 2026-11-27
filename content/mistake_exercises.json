@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "exercises": [
+    {
+      "id": "omitted-rhs-scaling",
+      "kind": "omitted_rhs_scaling",
+      "trust_status": "intentionally_untrusted",
+      "title": "Scale the whole augmented row",
+      "prompt": "Find the first invalid step. The right-hand side is part of the augmented row.",
+      "initial_rows": [["2", "4", "6"], ["1", "-1", "1"]],
+      "steps": [
+        {
+          "id": "eliminate-x-from-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- R2 - (1/2)R1",
+          "claim": {"kind": "replace", "target": 1, "source": 0, "factor": "-1/2"},
+          "shown_rows": [["2", "4", "6"], ["0", "-3", "-2"]]
+        },
+        {
+          "id": "halve-r1",
+          "kind": "row_operation",
+          "caption": "R1 <- (1/2)R1",
+          "claim": {"kind": "scale", "target": 0, "factor": "1/2"},
+          "shown_rows": [["1", "2", "6"], ["0", "-3", "-2"]]
+        },
+        {
+          "id": "normalize-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- (-1/3)R2",
+          "claim": {"kind": "scale", "target": 1, "factor": "-1/3"},
+          "shown_rows": [["1", "2", "6"], ["0", "1", "2/3"]]
+        },
+        {
+          "id": "clear-y-from-r1",
+          "kind": "row_operation",
+          "caption": "R1 <- R1 - 2R2",
+          "claim": {"kind": "replace", "target": 0, "source": 1, "factor": "-2"},
+          "shown_rows": [["1", "0", "14/3"], ["0", "1", "2/3"]]
+        },
+        {
+          "id": "classify-continuation",
+          "kind": "classification",
+          "caption": "The system has infinitely many solutions.",
+          "claim": "infinite"
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 1,
+        "repair_at_first_invalid": {
+          "kind": "row_operation",
+          "operation": {"kind": "scale", "target": 0, "factor": "1/2"},
+          "rows": [["1", "2", "3"], ["0", "-3", "-2"]]
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "0", "5/3"], ["0", "1", "2/3"]],
+          "outcome": {"kind": "unique", "coefficient_rank": 2, "augmented_rank": 2, "solution": ["5/3", "2/3"]}
+        }
+      }
+    },
+    {
+      "id": "subtraction-sign",
+      "kind": "subtraction_sign",
+      "trust_status": "intentionally_untrusted",
+      "title": "Watch the sign in row replacement",
+      "prompt": "Find the first invalid step and repair the row replacement.",
+      "initial_rows": [["1", "1", "2"], ["1", "-1", "0"]],
+      "steps": [
+        {
+          "id": "subtract-r1-from-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- R2 - R1",
+          "claim": {"kind": "replace", "target": 1, "source": 0, "factor": "-1"},
+          "shown_rows": [["1", "1", "2"], ["0", "-2", "-2"]]
+        },
+        {
+          "id": "normalize-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- (-1/2)R2",
+          "claim": {"kind": "scale", "target": 1, "factor": "-1/2"},
+          "shown_rows": [["1", "1", "2"], ["0", "1", "1"]]
+        },
+        {
+          "id": "clear-y-from-r1",
+          "kind": "row_operation",
+          "caption": "R1 <- R1 - R2",
+          "claim": {"kind": "replace", "target": 0, "source": 1, "factor": "-1"},
+          "shown_rows": [["1", "2", "3"], ["0", "1", "1"]]
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 2,
+        "repair_at_first_invalid": {
+          "kind": "row_operation",
+          "operation": {"kind": "replace", "target": 0, "source": 1, "factor": "-1"},
+          "rows": [["1", "0", "1"], ["0", "1", "1"]]
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "0", "1"], ["0", "1", "1"]],
+          "outcome": {"kind": "unique", "coefficient_rank": 2, "augmented_rank": 2, "solution": ["1", "1"]}
+        }
+      }
+    },
+    {
+      "id": "wrong-row-updated",
+      "kind": "wrong_row_updated",
+      "trust_status": "intentionally_untrusted",
+      "title": "Update the selected target row",
+      "prompt": "Find the first invalid step. Check which row the operation changes.",
+      "initial_rows": [["1", "1", "2"], ["2", "2", "4"], ["1", "-1", "0"]],
+      "steps": [
+        {
+          "id": "halve-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- (1/2)R2",
+          "claim": {"kind": "scale", "target": 1, "factor": "1/2"},
+          "shown_rows": [["1", "1", "2"], ["1", "1", "2"], ["1", "-1", "0"]]
+        },
+        {
+          "id": "clear-x-from-r3",
+          "kind": "row_operation",
+          "caption": "R3 <- R3 - R1",
+          "claim": {"kind": "replace", "target": 2, "source": 0, "factor": "-1"},
+          "shown_rows": [["1", "1", "2"], ["0", "0", "0"], ["1", "-1", "0"]]
+        },
+        {
+          "id": "classify-faulty-continuation",
+          "kind": "classification",
+          "caption": "The system has infinitely many solutions.",
+          "claim": "infinite"
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 1,
+        "repair_at_first_invalid": {
+          "kind": "row_operation",
+          "operation": {"kind": "replace", "target": 2, "source": 0, "factor": "-1"},
+          "rows": [["1", "1", "2"], ["1", "1", "2"], ["0", "-2", "-2"]]
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "0", "1"], ["0", "1", "1"], ["0", "0", "0"]],
+          "outcome": {"kind": "unique", "coefficient_rank": 2, "augmented_rank": 2, "solution": ["1", "1"]}
+        }
+      }
+    },
+    {
+      "id": "zero-scaling",
+      "kind": "zero_scaling",
+      "trust_status": "intentionally_untrusted",
+      "title": "A row cannot be scaled by zero",
+      "prompt": "Find the first invalid step. Row scaling must preserve an equivalent system.",
+      "initial_rows": [["2", "4", "6"], ["1", "-1", "1"]],
+      "steps": [
+        {
+          "id": "swap-for-pivot",
+          "kind": "row_operation",
+          "caption": "Swap R1 and R2",
+          "claim": {"kind": "swap", "target": 0, "source": 1},
+          "shown_rows": [["1", "-1", "1"], ["2", "4", "6"]]
+        },
+        {
+          "id": "erase-r2",
+          "kind": "row_operation",
+          "caption": "R2 <- 0R2",
+          "claim": {"kind": "scale", "target": 1, "factor": "0"},
+          "shown_rows": [["1", "-1", "1"], ["0", "0", "0"]]
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 1,
+        "repair_at_first_invalid": {
+          "kind": "row_operation",
+          "operation": {"kind": "scale", "target": 1, "factor": "1/2"},
+          "rows": [["1", "-1", "1"], ["1", "2", "3"]]
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "0", "5/3"], ["0", "1", "2/3"]],
+          "outcome": {"kind": "unique", "coefficient_rank": 2, "augmented_rank": 2, "solution": ["5/3", "2/3"]}
+        }
+      }
+    },
+    {
+      "id": "contradiction-labeled-infinite",
+      "kind": "contradiction_labeled_infinite",
+      "trust_status": "intentionally_untrusted",
+      "title": "A contradiction means no solution",
+      "prompt": "Find the first invalid step and correct the solution classification.",
+      "initial_rows": [["2", "0", "4"], ["1", "0", "3"], ["0", "0", "0"]],
+      "steps": [
+        {
+          "id": "normalize-r1",
+          "kind": "row_operation",
+          "caption": "R1 <- (1/2)R1",
+          "claim": {"kind": "scale", "target": 0, "factor": "1/2"},
+          "shown_rows": [["1", "0", "2"], ["1", "0", "3"], ["0", "0", "0"]]
+        },
+        {
+          "id": "reveal-contradiction",
+          "kind": "row_operation",
+          "caption": "R2 <- R2 - R1",
+          "claim": {"kind": "replace", "target": 1, "source": 0, "factor": "-1"},
+          "shown_rows": [["1", "0", "2"], ["0", "0", "1"], ["0", "0", "0"]]
+        },
+        {
+          "id": "label-infinite",
+          "kind": "classification",
+          "caption": "The system has infinitely many solutions.",
+          "claim": "infinite"
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 2,
+        "repair_at_first_invalid": {
+          "kind": "classification",
+          "classification": "no_solution",
+          "evidence": {"coefficient_rank": 1, "augmented_rank": 2, "contradiction_row": ["0", "0", "1"]}
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "0", "0"], ["0", "0", "1"], ["0", "0", "0"]],
+          "outcome": {"kind": "no_solution", "coefficient_rank": 1, "augmented_rank": 2, "contradiction_row": ["0", "0", "1"]}
+        }
+      }
+    },
+    {
+      "id": "free-variable-labeled-unique",
+      "kind": "free_variable_labeled_unique",
+      "trust_status": "intentionally_untrusted",
+      "title": "A free variable means infinitely many solutions",
+      "prompt": "Find the first invalid step and repair the classification.",
+      "initial_rows": [["2", "4", "6"], ["0", "0", "0"]],
+      "steps": [
+        {
+          "id": "normalize-only-pivot",
+          "kind": "row_operation",
+          "caption": "R1 <- (1/2)R1",
+          "claim": {"kind": "scale", "target": 0, "factor": "1/2"},
+          "shown_rows": [["1", "2", "3"], ["0", "0", "0"]]
+        },
+        {
+          "id": "label-unique",
+          "kind": "classification",
+          "caption": "The system has one unique solution.",
+          "claim": "unique"
+        }
+      ],
+      "oracle": {
+        "first_invalid_step_index": 1,
+        "repair_at_first_invalid": {
+          "kind": "classification",
+          "classification": "infinite",
+          "evidence": {
+            "coefficient_rank": 1,
+            "augmented_rank": 1,
+            "pivot_columns": [0],
+            "free_columns": [1],
+            "particular": ["3", "0"],
+            "basis_vectors": [["-2", "1"]]
+          }
+        },
+        "corrected_result": {
+          "rref_rows": [["1", "2", "3"], ["0", "0", "0"]],
+          "outcome": {
+            "kind": "infinite",
+            "coefficient_rank": 1,
+            "augmented_rank": 1,
+            "pivot_columns": [0],
+            "free_columns": [1],
+            "particular": ["3", "0"],
+            "basis_vectors": [["-2", "1"]]
+          }
+        }
+      }
+    }
+  ]
+}
+
+

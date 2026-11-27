@@ -1,0 +1,23 @@
+.workspace-preferences { min-width: 0; margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.workspace-preferences > summary { width: fit-content; min-height: 40px; display: flex; align-items: center; padding: .4rem .1rem; color: var(--ink); cursor: pointer; }
+.workspace-preferences-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem 1rem; padding: .45rem .75rem .7rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.workspace-preferences-body > label { display: flex; min-width: 0; min-height: 54px; align-items: center; justify-content: space-between; gap: .6rem; padding: .35rem .15rem; }
+.workspace-preferences-body label > span { display: grid; gap: .1rem; }
+.workspace-preferences-body > label > span { min-width: 0; }
+.workspace-preferences-body strong { color: var(--ink); font-weight: 550; }
+.workspace-preferences-body small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.workspace-preferences-body select { min-height: 40px; max-width: 12rem; padding: .35rem .55rem; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.workspace-preferences-body .math-zoom-control { display: grid; grid-template-columns: minmax(8rem, auto) minmax(6rem, 1fr) 3rem; }
+.workspace-preferences-body input[type='range'] { width: 100%; accent-color: var(--brick); }
+.workspace-preferences-body output { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.workspace-preferences-body input[type='checkbox'] { width: 1.2rem; height: 1.2rem; accent-color: var(--brick); }
+@media (max-width: 720px) { .workspace-preferences-body { grid-template-columns: 1fr; } .workspace-preferences-body .math-zoom-control { grid-template-columns: minmax(8rem, auto) minmax(4rem, 1fr) 3rem; } }
+@media (max-width: 480px) {
+  .workspace-preferences-body > label { flex-wrap: wrap; }
+  .workspace-preferences-body > label > span { flex: 1 1 100%; }
+  .workspace-preferences-body select { max-width: 100%; }
+  .workspace-preferences-body .math-zoom-control { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .workspace-preferences-body .math-zoom-control > span { grid-column: 1 / -1; }
+  .workspace-preferences-body label:has(>input[type='checkbox']) { flex-wrap: nowrap; }
+  .workspace-preferences-body label:has(>input[type='checkbox']) > span { flex: 1; }
+}

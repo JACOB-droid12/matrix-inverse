@@ -1,0 +1,4 @@
+.math-text { display: inline-block; max-width: 100%; color: inherit; vertical-align: -0.12em; }
+.math-text-display { display: block; overflow-x: auto; overflow-y: hidden; padding: .15em .1em; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.math-text-fallback { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--serif); }
+.math-text .katex { font-size: 1.04em; }

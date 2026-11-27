@@ -1,0 +1,12 @@
+.row-working { min-width: 0; margin-top: .85rem; padding: .8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.row-working h3 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
+.row-working > p { margin: 0 0 .6rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.row-working-steps { display: grid; gap: .35rem; }
+.row-working-line { display: grid; grid-template-columns: minmax(6rem, auto) minmax(0, 1fr); align-items: baseline; gap: .6rem; padding: .32rem .5rem; border-radius: 6px; }
+.row-working-line strong { color: var(--muted); font-size: .82rem; }
+.row-working-values { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .7rem; color: var(--ink); font-family: var(--serif); font-size: 1.08rem; }
+.row-working-value { min-width: 1.2rem; text-align: center; }
+.row-working-line.is-source { border-inline-start: 2px dashed var(--line-strong); }
+.row-working-line.is-after { background: color-mix(in srgb, var(--success) 8%, var(--surface)); }
+.row-working-arrow { color: var(--brick); }
+@media (max-width: 620px) { .row-working-line { grid-template-columns: 1fr; gap: .1rem; } }

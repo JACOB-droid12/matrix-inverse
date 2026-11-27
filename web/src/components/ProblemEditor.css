@@ -1,0 +1,274 @@
+.problem-editor {
+  min-width: 0;
+  padding: 0;
+}
+
+.problem-editor .editor-heading,
+.problem-editor .editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.problem-editor .editor-heading h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.problem-editor .size-control {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted);
+  font-size: .9rem;
+  white-space: nowrap;
+}
+
+.problem-editor .size-control select {
+  min-height: 40px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.examples-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem .45rem;
+  margin: .1rem 0 .2rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.problem-editor .examples-row > span { margin-right: .1rem; }
+.examples-row .text-button {
+  min-height: 28px;
+  padding: .15rem .4rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brick);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .18em;
+}
+.examples-row .text-button:hover:not(:disabled) { text-decoration-color: currentColor; }
+
+.problem-editor .editor-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 2rem; margin-top: 1.5rem; }
+.problem-editor .editor-main > .equation-preview { padding-top: .25rem; }
+.problem-editor .editor-tools { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+
+.problem-editor .equation-entry {
+  --editor-label-height: 40px;
+  --editor-variable-height: 24px;
+  --editor-row-height: 48px;
+  --editor-cell-min: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 4rem auto 5rem;
+  align-items: stretch;
+  justify-content: start;
+  column-gap: 4px;
+  min-width: 0;
+}
+.problem-editor .equation-entry.is-small-system {
+  grid-template-columns: max-content auto 4rem auto 5rem;
+}
+
+.problem-editor .entry-block { min-width: 0; }
+.problem-editor .entry-label {
+  display: flex;
+  min-height: var(--editor-label-height);
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.problem-editor .entry-label span {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 450;
+}
+
+.problem-editor .entry-grid-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.problem-editor .input-matrix {
+  display: grid;
+  width: max-content;
+  grid-template-columns: repeat(var(--matrix-size), minmax(var(--editor-cell-min), 4.5rem));
+  grid-template-rows: var(--editor-variable-height) repeat(var(--matrix-size), var(--editor-row-height));
+  align-items: stretch;
+  column-gap: 4px;
+  row-gap: 0;
+  padding: 0 .25rem;
+}
+
+.problem-editor .label-row,
+.problem-editor .input-row { display: contents; }
+
+.problem-editor .label-row input {
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  height: var(--editor-variable-height);
+  align-self: center;
+  padding: .25rem .18rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+  text-overflow: clip;
+}
+.problem-editor .label-row input:focus {
+  border-color: var(--focus);
+  background: var(--surface);
+}
+
+.problem-editor .input-row input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  align-self: center;
+  padding: .3rem .15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.problem-editor .input-row input[aria-invalid='true'],
+.problem-editor .rhs-list input[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.problem-editor .variable-vector,
+.problem-editor .rhs-list {
+  display: grid;
+  grid-template-rows: var(--editor-variable-height) repeat(var(--matrix-size), var(--editor-row-height));
+  align-items: center;
+}
+.problem-editor .vector-header-spacer { grid-row: 1; }
+.problem-editor .vector-rows { display: contents; }
+.problem-editor .vector-row,
+.problem-editor .rhs-list input {
+  display: flex;
+  min-width: 0;
+  height: var(--editor-row-height);
+  align-items: center;
+  justify-content: center;
+}
+.problem-editor .vector-row bdi {
+  display: block;
+  max-width: min(9rem, 20vw);
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.problem-editor .rhs-list input {
+  width: 100%;
+  min-height: 42px;
+  padding: .3rem .2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.problem-editor .equation-operator {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  color: var(--brick);
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  transform: translateY(calc((var(--editor-label-height) + var(--editor-variable-height)) / 2));
+}
+
+.problem-editor .form-error {
+  overflow-wrap:anywhere;
+  margin: 1rem 0 0;
+  padding: .65rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--surface));
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  color: var(--danger);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.problem-editor .form-error:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.problem-editor .editor-actions {
+  align-items: flex-end;
+  margin-top: 1.5rem;
+}
+.problem-editor .editor-actions p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.problem-editor code { color: var(--ink); font-size: .92em; }
+.problem-editor .editor-actions .button { min-height: 44px; flex: 0 0 auto; }
+.problem-editor .editor-format-guide { margin-top: .7rem; color: var(--muted); font-size: .88rem; }
+.problem-editor .editor-format-guide summary { width: fit-content; min-height: 32px; padding: .35rem .15rem; cursor: pointer; }
+.problem-editor .editor-format-guide p { max-width: 60ch; margin: .2rem 0 0; line-height: 1.5; }
+
+/* Give entry its own row as soon as the two panels constrain A, X and B. */
+@media (max-width: 850px) {
+  .problem-editor .editor-main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .problem-editor .equation-entry.is-small-system { grid-template-columns: minmax(0, max-content) auto 4rem auto 5rem; }
+}
+
+@media (max-width: 620px) {
+  .problem-editor .editor-heading { flex-wrap: wrap; }
+  .problem-editor .equation-entry {
+    --editor-label-height: 20px;
+    --editor-row-height: 48px;
+    --editor-cell-min: 44px;
+    grid-template-columns: minmax(0, 1fr) auto 44px auto 56px;
+    column-gap: 4px;
+  }
+  .problem-editor .equation-entry.is-small-system { grid-template-columns: minmax(0, max-content) auto 44px auto 56px; }
+  .problem-editor .input-matrix { grid-template-columns: repeat(var(--matrix-size), minmax(var(--editor-cell-min), 3rem)); }
+  .problem-editor .entry-label { gap: .2rem; font-size: .95rem; }
+  .problem-editor .entry-label span { display: none; }
+  .problem-editor .examples-row { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; margin-bottom: 0; padding-bottom: .2rem; scrollbar-width: thin; }
+  .problem-editor .examples-row .text-button { min-height: 24px; flex: 0 0 auto; padding-block: .08rem; white-space: nowrap; }
+  .problem-editor .input-row input,
+  .problem-editor .rhs-list input { height: 44px; min-height: 44px; padding-inline: .08rem; font-size: 16px; }
+  .problem-editor .label-row input { font-size: 16px; }
+  .problem-editor .vector-row bdi { max-width: 4rem; font-size: .88rem; }
+  .problem-editor .equation-operator { font-size: 1.05rem; }
+  .problem-editor .editor-actions { align-items: stretch; flex-direction: column; }
+  .problem-editor .editor-actions .button { width: 100%; }
+}
+
+@media (max-width: 620px), (any-pointer: coarse) {
+  .problem-editor .equation-entry { --editor-variable-height: 44px; }
+}

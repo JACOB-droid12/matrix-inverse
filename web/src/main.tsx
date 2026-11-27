@@ -1,0 +1,11 @@
+import { createRoot } from 'react-dom/client';
+import '@fontsource/outfit/latin-400.css';
+import '@fontsource/outfit/latin-500.css';
+import '@fontsource/outfit/latin-600.css';
+import 'katex/dist/katex.min.css';
+import './styles.css';
+import './workspace.css';
+import './overhaul.css';
+import { App } from './App';
+import {SharedPage} from './components/ShareWorkspace';
+createRoot(document.getElementById('root')!).render(location.pathname.startsWith('/s/')?<SharedPage/>:<App/>);

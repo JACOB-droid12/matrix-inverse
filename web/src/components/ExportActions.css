@@ -1,0 +1,19 @@
+.export-actions { min-width: 0; }
+.export-actions-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.export-actions-buttons .button,.export-edit-button { min-height: 44px; }
+.export-edit-button { padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.export-classification-note { margin: .45rem 0 0; color: var(--muted); font-size: .88rem; }
+.export-text-fallback { display: grid; gap: .35rem; margin-top: .65rem; }
+.export-text-fallback label { color: var(--muted); font-size: .88rem; }
+.export-text-fallback textarea { width: 100%; min-height: 6rem; padding: .6rem; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: 14px/1.45 ui-monospace, Consolas, monospace; }
+@media (max-width: 620px) { .export-actions-buttons { align-items: stretch; flex-direction: column; } .export-actions-buttons > * { width: 100%; } }
+
+.export-content-choice{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.9rem}.export-content-choice select{min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--control-line);padding:8px;border-radius:var(--radius-control)}.export-actions>details{margin-bottom:16px}.export-actions>details textarea{width:100%;min-height:180px;background:var(--surface);color:var(--ink);padding:12px;border:1px solid var(--line);font:inherit}
+.export-actions-summary{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.export-disclosure>summary{min-height:44px;padding:10px 16px;border:1px solid var(--control-line);border-radius:var(--radius-control);background:var(--surface);font-size:.9375rem}
+.export-disclosure[open]{flex-basis:100%}.export-disclosure[open]>summary{width:fit-content}
+.export-disclosure-body{padding:16px 0;max-width:820px}.export-disclosure-body>details{margin:12px 0}
+.export-disclosure-body textarea{width:100%;min-height:160px;background:var(--surface);color:var(--ink);padding:12px;border:1px solid var(--line);font:inherit}
+.export-content-choice{flex-wrap:wrap}.export-content-choice select{min-width:0;max-width:100%}
+.export-disclosure-body .export-content-help{max-width:68ch;margin:0 0 16px;color:var(--muted);font-size:.875rem;line-height:1.5}
+@media(max-width:620px){.export-content-choice{align-items:stretch;flex-direction:column;gap:6px}.export-content-choice select{width:100%}}

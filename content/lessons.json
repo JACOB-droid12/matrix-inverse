@@ -1,0 +1,1123 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "augmented-notation",
+      "order": 1,
+      "title": "Reading augmented notation",
+      "concept_text": "An augmented row lists the coefficients of the variables first and the constant after the vertical divider. Each row represents one equation. Keep the divider fixed: the constant column is part of the equation, but it is not another variable.",
+      "objectives": [
+        {
+          "id": "separate-coefficients-from-constants",
+          "evidence": null
+        },
+        {
+          "id": "translate-each-row-into-an-equation",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "augmented-notation-worked",
+          "title": "Worked example: Reading augmented notation",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "1",
+              "2",
+              "5"
+            ],
+            [
+              "3",
+              "4",
+              "11"
+            ]
+          ],
+          "objective_ids": [
+            "separate-coefficients-from-constants",
+            "translate-each-row-into-an-equation"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "augmented-notation-guided",
+          "title": "Guided practice: Reading augmented notation",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "1/2",
+              "1/2",
+              "1/2",
+              "2"
+            ],
+            [
+              "0",
+              "1",
+              "-1",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "separate-coefficients-from-constants",
+            "translate-each-row-into-an-equation"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "3",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              2
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "augmented-notation-independent",
+          "title": "Independent challenge: Reading augmented notation",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "2",
+              "7"
+            ]
+          ],
+          "objective_ids": [
+            "separate-coefficients-from-constants",
+            "translate-each-row-into-an-equation"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "row-swaps",
+      "order": 2,
+      "title": "Choosing pivots with row swaps",
+      "concept_text": "A pivot must be nonzero. When the current row has zero in the pivot column, swap it with a lower row that has a nonzero entry there. A row swap exchanges every coefficient and the constant together, preserving the same solution set.",
+      "objectives": [
+        {
+          "id": "choose-a-nonzero-pivot",
+          "evidence": {
+            "record": "goal_plan.kind",
+            "value": "swap_for_pivot"
+          }
+        },
+        {
+          "id": "swap-whole-equations-together",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "row-swaps-worked",
+          "title": "Worked example: Choosing pivots with row swaps",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "0",
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "1",
+              "3"
+            ]
+          ],
+          "objective_ids": [
+            "choose-a-nonzero-pivot",
+            "swap-whole-equations-together"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "row-swaps-guided",
+          "title": "Guided practice: Choosing pivots with row swaps",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "0",
+              "2",
+              "4"
+            ],
+            [
+              "1",
+              "-1",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "choose-a-nonzero-pivot",
+            "swap-whole-equations-together"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "3",
+                "denominator": "1"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "row-swaps-independent",
+          "title": "Independent challenge: Choosing pivots with row swaps",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "0",
+              "1",
+              "2"
+            ],
+            [
+              "1",
+              "1",
+              "4"
+            ],
+            [
+              "0",
+              "1",
+              "3"
+            ]
+          ],
+          "objective_ids": [
+            "choose-a-nonzero-pivot",
+            "swap-whole-equations-together"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "signed-pivot-normalization",
+      "order": 3,
+      "title": "Normalizing signed pivots",
+      "concept_text": "A pivot can be negative or have magnitude other than one. Divide the entire pivot row by that exact nonzero pivot so the leading entry becomes one. Apply the same scale to the constant and every other entry in that row.",
+      "objectives": [
+        {
+          "id": "normalize-a-signed-pivot-to-one",
+          "evidence": {
+            "record": "goal_plan.kind",
+            "value": "normalize_pivot"
+          }
+        },
+        {
+          "id": "scale-every-entry-in-the-row",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "signed-pivot-worked",
+          "title": "Worked example: Normalizing signed pivots",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "-2",
+              "1",
+              "-3"
+            ],
+            [
+              "0",
+              "3",
+              "6"
+            ]
+          ],
+          "objective_ids": [
+            "normalize-a-signed-pivot-to-one",
+            "scale-every-entry-in-the-row"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "5",
+                "denominator": "2"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "signed-pivot-guided",
+          "title": "Guided practice: Normalizing signed pivots",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "-3",
+              "1",
+              "-2"
+            ],
+            [
+              "0",
+              "-2",
+              "3"
+            ]
+          ],
+          "objective_ids": [
+            "normalize-a-signed-pivot-to-one",
+            "scale-every-entry-in-the-row"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "1",
+                "denominator": "6"
+              },
+              {
+                "numerator": "-3",
+                "denominator": "2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "signed-pivot-independent",
+          "title": "Independent challenge: Normalizing signed pivots",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "-2",
+              "0",
+              "4"
+            ],
+            [
+              "1",
+              "0",
+              "-1"
+            ]
+          ],
+          "objective_ids": [
+            "normalize-a-signed-pivot-to-one",
+            "scale-every-entry-in-the-row"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "row-replacement-constants",
+      "order": 4,
+      "title": "Replacing rows and carrying constants",
+      "concept_text": "To clear an entry, add a multiple of one row to another. Choose the multiplier so the target coefficient becomes zero. The exact same row replacement changes the augmented constant; leaving that column untouched changes the equation.",
+      "objectives": [
+        {
+          "id": "clear-a-coefficient-with-row-replacement",
+          "evidence": {
+            "record": "goal_plan.kind",
+            "value": "clear_below_pivot"
+          }
+        },
+        {
+          "id": "apply-row-replacement-to-the-constant",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "row-replacement-worked",
+          "title": "Worked example: Replacing rows and carrying constants",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "3"
+            ],
+            [
+              "2",
+              "-1",
+              "0"
+            ]
+          ],
+          "objective_ids": [
+            "clear-a-coefficient-with-row-replacement",
+            "apply-row-replacement-to-the-constant"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "row-replacement-guided",
+          "title": "Guided practice: Replacing rows and carrying constants",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "3",
+              "5"
+            ]
+          ],
+          "objective_ids": [
+            "clear-a-coefficient-with-row-replacement",
+            "apply-row-replacement-to-the-constant"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "row-replacement-independent",
+          "title": "Independent challenge: Replacing rows and carrying constants",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "4",
+              "7"
+            ]
+          ],
+          "objective_ids": [
+            "clear-a-coefficient-with-row-replacement",
+            "apply-row-replacement-to-the-constant"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "back-substitution",
+      "order": 5,
+      "title": "Back-substitution in echelon form",
+      "concept_text": "In an upper-triangular system, the last pivot equation has the fewest unknowns. Solve it first, then substitute that exact value into the row above and continue upward. Keep fractions exact. If a variable is free, choose a parameter and carry it through the equations.",
+      "objectives": [
+        {
+          "id": "substitute-from-the-last-pivot-upward",
+          "evidence": {
+            "record": "exact_substitution_trace.purpose",
+            "value": "unique"
+          }
+        },
+        {
+          "id": "preserve-exact-values-during-substitution",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "back-substitution-worked",
+          "title": "Worked example: Back-substitution in echelon form",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "3"
+            ],
+            [
+              "0",
+              "2",
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "0",
+              "3",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "substitute-from-the-last-pivot-upward",
+            "preserve-exact-values-during-substitution"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "11",
+                "denominator": "6"
+              },
+              {
+                "numerator": "5",
+                "denominator": "6"
+              },
+              {
+                "numerator": "1",
+                "denominator": "3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "back-substitution-guided",
+          "title": "Guided practice: Back-substitution in echelon form",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "2",
+              "3",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "substitute-from-the-last-pivot-upward",
+            "preserve-exact-values-during-substitution"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "3",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              2
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "2"
+                },
+                {
+                  "numerator": "-3",
+                  "denominator": "2"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "back-substitution-independent",
+          "title": "Independent challenge: Back-substitution in echelon form",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "2"
+            ],
+            [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "0",
+              "0",
+              "2",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "substitute-from-the-last-pivot-upward",
+            "preserve-exact-values-during-substitution"
+          ],
+          "expected": {
+            "kind": "unique",
+            "solution": [
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "2",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contradictions",
+      "order": 6,
+      "title": "Detecting contradictions",
+      "concept_text": "A row with all zero coefficients and a nonzero constant states 0 = c for c nonzero, so the system has no solution. A zero row states 0 = 0 and adds no restriction. Check the entire augmented row before classifying the system.",
+      "objectives": [
+        {
+          "id": "recognize-zero-equals-nonzero",
+          "evidence": {
+            "record": "exact_solution_result.kind",
+            "value": "no_solution"
+          }
+        },
+        {
+          "id": "distinguish-a-redundant-zero-row",
+          "evidence": {
+            "record": "exact_solution_result.kind",
+            "value": "infinite"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "id": "contradictions-worked",
+          "title": "Worked example: Detecting contradictions",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "objective_ids": [
+            "recognize-zero-equals-nonzero",
+            "distinguish-a-redundant-zero-row"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "3",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              1
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "contradictions-guided",
+          "title": "Guided practice: Detecting contradictions",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "objective_ids": [
+            "recognize-zero-equals-nonzero",
+            "distinguish-a-redundant-zero-row"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "contradictions-independent",
+          "title": "Independent challenge: Detecting contradictions",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "2",
+              "1",
+              "0"
+            ],
+            [
+              "4",
+              "2",
+              "1"
+            ]
+          ],
+          "objective_ids": [
+            "recognize-zero-equals-nonzero",
+            "distinguish-a-redundant-zero-row"
+          ],
+          "expected": {
+            "kind": "no_solution",
+            "contradiction_row": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-variables",
+      "order": 7,
+      "title": "Describing free variables",
+      "concept_text": "An unpivoted coefficient column can supply a free variable only when the system is consistent; a contradictory augmented row still means there is no solution. For a consistent underdetermined system, assign a parameter to each free variable and express pivot variables in terms of those parameters to describe every solution.",
+      "objectives": [
+        {
+          "id": "identify-structural-free-columns",
+          "evidence": {
+            "record": "exact_solution_result.kind",
+            "value": "infinite"
+          }
+        },
+        {
+          "id": "describe-the-complete-affine-family",
+          "evidence": null
+        }
+      ],
+      "entries": [
+        {
+          "id": "free-variables-worked",
+          "title": "Worked example: Describing free variables",
+          "activity": "worked_example",
+          "prompt": "Read the exact starting rows, explain what each row states, and follow the worked reasoning before checking the declared result.",
+          "augmented_rows": [
+            [
+              "1",
+              "2",
+              "0",
+              "3"
+            ]
+          ],
+          "objective_ids": [
+            "identify-structural-free-columns",
+            "describe-the-complete-affine-family"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "3",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              1,
+              2
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ],
+              [
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "free-variables-guided",
+          "title": "Guided practice: Describing free variables",
+          "activity": "guided",
+          "prompt": "Work through the exact row steps one at a time. Keep the constant column with its row and check each accepted step against the current system.",
+          "augmented_rows": [
+            [
+              "2",
+              "4",
+              "-2",
+              "8"
+            ]
+          ],
+          "objective_ids": [
+            "identify-structural-free-columns",
+            "describe-the-complete-affine-family"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "4",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              1,
+              2
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ],
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "free-variables-independent",
+          "title": "Independent challenge: Describing free variables",
+          "activity": "independent_challenge",
+          "prompt": "Solve and classify this system independently. Check your exact result against every original equation and explain any free variable or contradiction.",
+          "augmented_rows": [
+            [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            [
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          ],
+          "objective_ids": [
+            "identify-structural-free-columns",
+            "describe-the-complete-affine-family"
+          ],
+          "expected": {
+            "kind": "infinite",
+            "particular": [
+              {
+                "numerator": "4",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "free_columns": [
+              1,
+              2
+            ],
+            "basis_vectors": [
+              [
+                {
+                  "numerator": "-2",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                }
+              ],
+              [
+                {
+                  "numerator": "-3",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "0",
+                  "denominator": "1"
+                },
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

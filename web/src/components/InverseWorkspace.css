@@ -1,0 +1,16 @@
+.task-navigation{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:16px}
+.task-navigation button{min-height:44px;padding:9px 15px;background:transparent;border:1px solid transparent;border-radius:var(--radius-control)}
+.task-navigation button[aria-pressed=true]{border-color:var(--control-line);background:var(--surface);color:var(--brick)}
+.inverse-editor-heading{display:flex;justify-content:space-between;gap:24px;align-items:start}.inverse-editor h2{margin-bottom:8px}.inverse-editor p{max-width:65ch;color:var(--muted);line-height:1.6}
+.inverse-editor select{margin:8px;padding:10px;background:var(--surface);border:1px solid var(--control-line);border-radius:var(--radius-control)}
+.inverse-input-table{border-spacing:5px;font-variant-numeric:tabular-nums}.inverse-input-table th{font-weight:500;color:var(--muted);padding:5px;font-size:.85rem}.inverse-input-table input{width:90px;min-height:48px;text-align:center;background:var(--surface);border:1px solid var(--control-line);border-radius:var(--radius-control)}
+.inverse-editor-actions,.inverse-copy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}.inverse-copy details{flex-basis:100%}
+.inverse-editor textarea,.inverse-copy textarea{display:block;width:100%;min-height:100px;background:var(--surface);border:1px solid var(--control-line);border-radius:var(--radius-control);padding:12px;margin:12px 0}
+.inverse-answer{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:24px}.inverse-result>button{margin-top:24px}.inverse-result table caption{text-align:left;padding-bottom:14px}
+@media(max-width:620px){.inverse-editor-heading{display:block}.inverse-input-table input{width:72px}}
+
+.inverse-extraction-visual{display:grid;grid-template-columns:minmax(0,1.4fr) 100px minmax(0,1fr);gap:24px;align-items:center;margin:24px 0}
+.inverse-extraction-visual>div{min-width:0}.inverse-extraction-visual p{font-size:.9rem;color:var(--muted);line-height:1.6;max-width:40ch}
+.inverse-extraction-visual .extraction-right{background:var(--focus-wash)}
+.extraction-direction{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--brick);font-size:.85rem;text-align:center}
+@media(max-width:1000px){.inverse-extraction-visual{grid-template-columns:minmax(0,1fr)}.extraction-direction{flex-direction:row;justify-content:flex-start}.extraction-direction svg{transform:rotate(90deg)}}

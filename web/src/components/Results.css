@@ -1,0 +1,132 @@
+.result-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.2vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.result-panel h2 {
+  margin: 0 0 1.35rem;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 520;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.result-panel p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.solution-feature {
+  margin: 0 0 1.65rem;
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.solution-feature .proof-matrix-emphasis figcaption {
+  color: var(--ink);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+.is-small-result .solution-feature .matrix-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.is-small-result .solution-feature .matrix-table tbody {display:flex;flex-wrap:wrap;gap:16px 32px}
+.is-small-result .solution-feature .matrix-table tbody tr {display:flex;align-items:baseline;gap:10px}
+.is-small-result .solution-feature .matrix-table tbody th {font-size:1.1rem;max-width:14rem}
+.is-small-result .solution-feature .matrix-table tbody td {border:0!important;padding:0;min-width:0}
+/* KaTeX fractions extend above and below the text baseline. Give the answer
+   their intrinsic block height so the scroll region includes both ends. */
+.is-small-result .solution-feature .matrix-table tbody td > .math-text { display: inline-block; padding-block: .3em; line-height: normal; vertical-align: middle; }
+.is-small-result .solution-feature .matrix-table { display: block; }
+.result-panel .matrix-table td .solution-equals {display:none}
+.is-small-result .solution-feature .matrix-table td .solution-equals {display:inline-block;color:var(--muted);font-size:1.1rem;margin-right:10px}
+
+.proof-matrix { min-width: 0; max-width: 100%; margin: 0; }
+.proof-matrix figcaption { margin: 0 0 .5rem; color: var(--muted); font-size: .95rem; font-weight: 600; }
+.proof-matrix .matrix-scroll { width: 100%; min-width: 0; max-width: 100%; padding: .15rem 0; overflow: auto; overscroll-behavior-inline: contain; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.result-panel .matrix-table { width: max-content; min-width: 2.8rem; }
+.result-panel .matrix-table td { min-width: 3.1rem; padding: .38rem .5rem; font-size: 1rem; }
+.result-panel .matrix-table th { padding: .2rem .36rem; font-size: .875rem; }
+.result-panel .matrix-table tbody th[scope="row"] { max-width: 12rem; color: var(--muted); text-align: left; overflow-wrap: anywhere; white-space: normal; }
+.proof-matrix-emphasis .matrix-table td { min-width: 4.5rem; padding: .5rem .75rem; font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 600; }
+.proof-matrix-emphasis .matrix-table th { font-size: .86rem; }
+
+.result-support-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.2rem, 2vw, 2rem); align-items: start; }
+.result-region { min-width: 0; }
+.result-region h3 { margin: 0 0 .9rem; color: var(--ink); font-size: 1.12rem; font-weight: 600; }
+.result-calculation, .result-verification { min-width: 0; }
+
+/* Kept as a stable hook for result browsers and tests. */
+.inverse-solution-product { display: flex; align-items: center; gap: .75rem; max-width: 100%; overflow-x: auto; padding: .35rem 0 .8rem; scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+.inverse-solution-product > .proof-matrix { flex: 0 0 auto; }
+.inverse-solution-product .matrix-table td { min-width: 2.8rem; padding: .34rem .4rem; font-size: 1rem; }
+.product-symbol { flex: 0 0 auto; color: var(--brick); font-family: var(--serif); font-size: 1.45rem; }
+.product-x { font-family: 'Outfit', sans-serif; font-weight: 600; }
+
+.proof-details { border-top: 1px solid var(--line); }
+.proof-details:last-child { border-bottom: 1px solid var(--line); }
+.proof-details summary { padding: .9rem .05rem; color: var(--ink); cursor: pointer; font-size: 1rem; font-weight: 550; line-height: 1.45; }
+.proof-details summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.proof-details[open] > .proof-matrix { padding: .1rem 0 1.1rem; }
+.inverse-working ol, .substitution-details ol { display: grid; gap: .65rem; padding: 0 0 1rem 1.5rem; margin: 0; }
+.inverse-working li, .substitution-details li { padding-left: .2rem; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.inverse-working li code, .substitution-details li code { color: var(--ink); font-family: 'Outfit', sans-serif; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.exact-product-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .55rem; }
+.exact-product-expression { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .14rem; color: var(--ink); font-family: var(--serif); font-size: 1.08rem; line-height: 1.55; }
+.exact-product-term { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.exact-product-relation { margin-inline: .25rem; color: var(--brick); }
+.substitution-label { display: inline-block; margin-right: .4rem; color: var(--brick); font-size: .95rem; font-weight: 600; }
+.approximation-note { margin: .9rem 0 0; font-size: .95rem !important; }
+
+.singular-result { margin-bottom: 1.5rem; }
+.family-equations {list-style:none;padding:0;display:grid;gap:.65rem;margin:1.2rem 0;color:var(--ink);font-size:1.35rem;font-weight:500;overflow-wrap:anywhere}
+.family-equations li {padding:.25rem 0}
+.contradiction-equation {color:var(--ink)!important;font-size:1.5rem!important;font-weight:600}
+.classification-evidence {margin-top:1.2rem}
+.singular-reason {margin-top:1.25rem}
+.result-panel h2:focus { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.result-panel h2:focus:not(:focus-visible) { outline: none; }
+.singular-result > p { max-width: 68ch; }
+.singular-context { padding: .8rem .9rem; border-left: 2px solid var(--line-strong); background: var(--paper); color: var(--ink) !important; }
+.singular-pivot, .rank-note { color: var(--muted); font-size: .95rem; }
+.classification { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.classification h3 { margin: 0; color: var(--ink); font-size: 1.15rem; font-weight: 600; }
+.classification p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.classification p {max-width:68ch}
+.classification .proof-matrix { margin: 1rem 0; }
+
+@media (max-width: 800px) {
+  .result-support-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+}
+
+@media (max-width: 560px) {
+  .result-panel { padding: 1rem; }
+  .solution-feature { margin-bottom: 1.3rem; padding: .9rem; }
+  .result-panel .matrix-table td { min-width: 2.8rem; padding: .36rem .42rem; }
+  .proof-matrix-emphasis .matrix-table td { min-width: 3.8rem; }
+  .inverse-solution-product { gap: .55rem; }
+}
+
+
+/* Keep the answer and its next actions together; working opens on request. */
+.result-answer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.25rem; }
+.result-answer-row .solution-feature { flex: 1 1 20rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.result-answer-support { flex: 0 1 28rem; min-width: 0; }
+.result-answer-support .verification-summary { margin: 0 0 .65rem; color: var(--ink); font-size: .95rem; }
+.result-actions { min-width: 0; }
+.result-panel .result-actions .export-actions { margin: 0; padding: 0; border: 0; }
+.result-working-disclosure { border-top: 1px solid var(--line); }
+.result-working-disclosure > summary { min-height: 44px; padding: .75rem 0; color: var(--ink); cursor: pointer; font-size: .95rem; font-weight: 550; }
+.result-working-disclosure > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.result-working-disclosure .product-inspection { margin: 0 0 1.25rem; padding: .5rem 0 1rem; border-top: 0; }
+.result-working-disclosure .result-support-grid { padding-block: .5rem; }
+@media (max-width: 560px) {
+  .result-answer-row { align-items: flex-start; gap: .75rem; }
+  .result-answer-row .solution-feature, .result-answer-support { flex-basis: 100%; }
+}
+.all-row-working,.inverse-proofs{border-top:1px solid var(--line);margin-top:16px}
+.all-row-working>summary,.inverse-proofs>summary{min-height:44px;padding:12px 0;font-weight:500}
+.all-row-working h4,.inverse-proofs h4{margin:16px 0 12px;font-size:1rem;font-weight:550}

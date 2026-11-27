@@ -1,0 +1,23 @@
+.problem-editor .editor-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 1rem; margin-top: .75rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+.problem-editor .system-clipboard { min-width: 0; flex: 1 1 22rem; }
+.problem-editor .system-clipboard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; }
+.problem-editor .system-clipboard-actions h3 { margin: 0 .2rem 0 0; color: var(--muted); font-size: .86rem; font-weight: 500; }
+.problem-editor .clipboard-tool-button { min-height: 40px; padding: .35rem .6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: .9rem; }
+.problem-editor .clipboard-tool-button:not(:disabled):hover { border-color: var(--brick); }
+.problem-editor .system-clipboard-panel { margin-top: .5rem; padding: .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.problem-editor .system-clipboard-panel > label { display: block; margin-bottom: .25rem; color: var(--ink); font-weight: 550; }
+.problem-editor .system-clipboard-panel > p { margin: .2rem 0 .5rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.problem-editor .system-clipboard-panel textarea { display: block; width: 100%; min-height: 6rem; resize: vertical; padding: .6rem; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--paper); color: var(--ink); font: 16px/1.45 ui-monospace, Consolas, monospace; tab-size: 4; }
+.problem-editor .clipboard-error { margin: .55rem 0; padding: .5rem .65rem; border-inline-start: 1px solid var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); color: var(--danger); }
+.problem-editor .clipboard-error:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.problem-editor .clipboard-notice { margin: .55rem 0; color: var(--muted); font-size: .9rem; }
+.problem-editor .clipboard-preview { margin-top: .65rem; }
+.problem-editor .clipboard-preview > p { margin: 0 0 .4rem; color: var(--ink); font-size: .9rem; }
+.problem-editor .clipboard-preview-scroll { max-width: 100%; overflow: auto; }
+.problem-editor .clipboard-preview table { border-collapse: collapse; font: 15px/1.4 ui-monospace, Consolas, monospace; }
+.problem-editor .clipboard-preview td { min-width: 3rem; padding: .3rem .5rem; border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.problem-editor .clipboard-preview td.clipboard-rhs { border-inline-start: 2px solid var(--brick); }
+.problem-editor .clipboard-panel-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+.problem-editor .clipboard-panel-actions .button { min-height: 40px; padding: .5rem .8rem; }
+@media (max-width: 620px) { .problem-editor .editor-tools { flex-direction: column; } .problem-editor .system-clipboard { width: 100%; flex-basis: auto; } }
+

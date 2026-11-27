@@ -1,0 +1,25 @@
+.classification-working { min-width: 0; margin-top: .9rem; padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.classification-working h3 { margin: 0 0 .3rem; font-size: 1.08rem; font-weight: 600; }
+.classification-working-intro,.classification-kind-note,.classification-terminal-evidence p,.classification-trace-note { margin: .3rem 0 .65rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.classification-kind-note { padding: .6rem .7rem; border-inline-start: 1px solid var(--brick); background: var(--paper); color: var(--ink); }
+.classification-contradiction { padding: .5rem .65rem; border-inline-start: 1px solid var(--danger); color: var(--ink); }
+.classification-contradiction code,.classification-operation-caption { font-family: ui-monospace, Consolas, monospace; }
+.classification-working-controls { margin: .7rem 0; }
+.classification-step-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.classification-step-button,.classification-retry { min-height: 40px; padding: .4rem .7rem; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); }
+.classification-step-button:disabled { opacity: .55; cursor: not-allowed; }
+.classification-working-controls input[type='range'] { display: block; width: 100%; min-height: 42px; accent-color: var(--brick); }
+.classification-trace-loading { color: var(--muted); font-size: .85rem; }
+.classification-trace-error { padding: .55rem; border-inline-start: 1px solid var(--danger); color: var(--danger); }
+.classification-trace-error:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.classification-augmented { min-width: 0; margin: .7rem 0; }
+.classification-augmented figcaption { margin: 0 0 .4rem; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.classification-augmented .matrix-table td { min-width: 3.2rem; white-space: nowrap; }
+.classification-operation-caption { padding: .65rem; border-inline-start: 1px solid var(--brick); background: var(--paper); color: var(--ink); font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.classification-operation-caption p { margin: .3rem 0 0; color: var(--muted); font-family: inherit; }
+.classification-terminal-evidence { margin-top: .75rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.classification-terminal-evidence h4 { margin: 0; font-size: .95rem; }
+.classification-terminal-evidence p { margin: .25rem 0; }
+.classification-trace-note { font-style: italic; }
+@media (max-width: 620px) { .classification-working { padding: .65rem; } }
+

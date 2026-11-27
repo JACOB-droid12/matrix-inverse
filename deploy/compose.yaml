@@ -1,0 +1,64 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: matrix-inverse:local
+    restart: unless-stopped
+    networks:
+      default: {}
+      edge-api:
+        ipv4_address: 172.30.82.3
+    environment:
+      MATRIX_PUBLIC: '1'
+      MATRIX_ORIGIN: https://${SITE_DOMAIN:?Set SITE_DOMAIN}
+      MATRIX_SESSION_SECRET: ${MATRIX_SESSION_SECRET:?Set a stable random session secret}
+      MATRIX_DATA_PATH: /data/service.sqlite3
+    volumes:
+      - matrix-data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+  worker:
+    image: matrix-inverse:local
+    restart: unless-stopped
+    command: ['python', '-m', 'web_api.worker']
+    environment:
+      MATRIX_DATA_PATH: /data/service.sqlite3
+      MATRIX_WORKER_MEMORY_MB: '512'
+    volumes:
+      - matrix-data:/data
+    depends_on:
+      - api
+    mem_limit: 768m
+    cpus: 1.0
+    stop_grace_period: 10s
+    security_opt:
+      - no-new-privileges:true
+  edge:
+    image: caddy:2
+    restart: unless-stopped
+    networks:
+      edge-api:
+        ipv4_address: 172.30.82.2
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - api
+volumes:
+  matrix-data:
+  caddy-data:
+  caddy-config:
+networks:
+  edge-api:
+    ipam:
+      config:
+        - subnet: 172.30.82.0/29
