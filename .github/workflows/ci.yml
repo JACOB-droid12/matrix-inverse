@@ -31,4 +31,4 @@ jobs:
       - name: Build the frontend for the public workspace tests
         working-directory: web
         run: npm ci && npm run build
-      - run: pytest -v tests/web_api
+      - run: python -m pytest -v tests/web_api
